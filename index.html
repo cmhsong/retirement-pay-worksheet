@@ -106,6 +106,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
   background:transparent; color:var(--on-accent); border:2px solid var(--on-accent);
 }
 .wages button[aria-pressed="true"]{background:var(--on-accent); color:var(--accent)}
+.wages .own{display:flex; align-items:center; gap:8px; font-weight:700}
+.wages .own input{
+  width:5.6em; font:inherit; font-weight:700; min-height:46px; padding:4px 10px; border-radius:10px;
+  border:2px solid var(--on-accent); background:var(--surface); color:var(--ink);
+}
 .readout{padding:18px; display:flex; flex-direction:column; gap:4px; border-bottom:2px dashed var(--line); text-align:center}
 .readout .yr{font-size:1.15rem; font-weight:700}
 .readout .amt{font-family:var(--display); font-size:2.6rem; line-height:1.2; color:var(--accent); font-variant-numeric:tabular-nums}
@@ -290,6 +295,7 @@ details li{margin-bottom:4px}
           <button type="button" data-wage="200" aria-pressed="true">200만 원</button>
           <button type="button" data-wage="250" aria-pressed="false">250만 원</button>
           <button type="button" data-wage="300" aria-pressed="false">300만 원</button>
+          <label class="own" for="wage-own">직접 쓰기 <input id="wage-own" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="예) 216"> 만 원</label>
         </div>
       </div>
       <div class="readout" aria-live="polite">
@@ -433,7 +439,7 @@ details li{margin-bottom:4px}
       <h3>쉽게 바꾼 내용</h3>
       <ul>
         <li>실제 퇴직금은 “1일 평균임금 × 30일 × (재직일수 ÷ 365)”로 계산합니다. 평균임금은 퇴직 전 3개월 임금 기준입니다. 학습지에서는 “한 달 월급 × 일한 해”로 줄였습니다.</li>
-        <li>월급은 계산하기 쉬운 예시 금액입니다. 2026년 최저임금은 시급 10,320원, 주 40시간 기준 월 2,156,880원입니다. 학생의 실습처 임금에 맞추어 통장의 월급 단추를 바꿔 지도하세요.</li>
+        <li>월급은 계산하기 쉬운 예시 금액입니다. 2026년 최저임금은 시급 10,320원, 주 40시간 기준 월 2,156,880원입니다. 학생의 실습처 임금에 맞추어 통장의 월급 단추를 누르거나 “직접 쓰기” 칸에 만 원 단위(1~999)로 써넣어 지도하세요.</li>
         <li>퇴직연금 받는 방법 계산에서는 운용 수익, 수수료, 세금을 뺐습니다. 실제로는 연금으로 받으면 퇴직소득세가 줄어듭니다.</li>
         <li>55세 전에 퇴직하면 퇴직금은 원칙적으로 IRP 계좌로 받습니다. 금액이 300만 원 이하인 경우 등 예외가 있습니다.</li>
       </ul>
@@ -538,7 +544,11 @@ details li{margin-bottom:4px}
     $('#more').disabled = year >= MAXY;
     $('#more').textContent = year >= MAXY ? '10년을 모두 일했어요' : '1년 더 일하기';
   }
-  $$('.wages button').forEach(function(b){ b.addEventListener('click', function(){ wage = +b.dataset.wage; renderBank(); }); });
+  $$('.wages button').forEach(function(b){ b.addEventListener('click', function(){ wage = +b.dataset.wage; $('#wage-own').value = ''; renderBank(); }); });
+  $('#wage-own').addEventListener('input', function(){
+    var v = Math.floor(+this.value);
+    if(v >= 1 && v <= 999){ wage = v; renderBank(); }
+  });
   ledger.addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
     year = +b.dataset.y; renderBank();
