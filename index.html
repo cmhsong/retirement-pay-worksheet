@@ -128,12 +128,20 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .ledger button .y{font-weight:700}
 .ledger button .track{height:22px; border-radius:6px; background:var(--bg); overflow:hidden; display:block}
 .ledger button .bar{display:block; height:100%; border-radius:6px; background:var(--line)}
-.ledger button .m{text-align:right; font-variant-numeric:tabular-nums; color:var(--muted)}
+.ledger .row .m{text-align:right; font-variant-numeric:tabular-nums; color:var(--muted)}
 .ledger button .bar{transform-origin:left center}
 .trace{align-self:flex-start}
-.ledger button.on .bar{background:var(--gold)}
-.ledger button.on .m{color:var(--ink); font-weight:700}
-.ledger button.now{border-color:var(--accent); background:var(--accent-soft)}
+.ledger .row.on .bar{background:var(--gold)}
+.ledger .row.on .m{color:var(--ink); font-weight:700}
+.ledger .row{display:grid; grid-template-columns:minmax(0,1fr) 7.4em; gap:10px; align-items:center; border:2px solid transparent; border-radius:10px; padding-right:8px}
+.ledger .row.now{border-color:var(--accent); background:var(--accent-soft)}
+.ledger .row button{grid-template-columns:4.2em minmax(0,1fr)}
+.ledger .mew{display:flex; align-items:center; gap:4px; font-size:.95rem; font-weight:700; white-space:nowrap}
+.ledger .me{
+  flex:1; min-width:0; width:100%; font:inherit; text-align:right; min-height:40px; padding:2px 6px;
+  border:2px solid var(--accent); border-radius:8px; background:var(--surface); color:var(--ink);
+}
+.ledger .row.fixed .m::after{content:" ✎"; color:var(--accent)}
 .bank-btns{display:flex; flex-wrap:wrap; gap:10px; padding:14px 18px 18px}
 .btn{
   font-size:1.15rem; font-weight:700; min-height:58px; padding:8px 22px; border-radius:12px; cursor:pointer;
@@ -227,7 +235,9 @@ details li{margin-bottom:4px}
   body{font-size:18px}
   h1{font-size:1.9rem}
   .readout .amt{font-size:2.1rem}
-  .ledger .cols, .ledger button{grid-template-columns:3.4em minmax(0,1fr) 6.6em; gap:8px}
+  .ledger .cols{grid-template-columns:3.4em minmax(0,1fr) 6.6em; gap:8px}
+  .ledger .row{grid-template-columns:minmax(0,1fr) 6.6em; gap:8px}
+  .ledger .row button{grid-template-columns:3.4em minmax(0,1fr); gap:8px}
 }
 /* 출력 모드: 종이 학습지. 단추는 숨기고, 아직 안 쌍인 해는 빈칸으로 남겨 손으로 쓰게 함. */
 .print-btn{align-self:flex-start}
@@ -251,9 +261,12 @@ details li{margin-bottom:4px}
   .head{break-after:avoid}
   #s3, #s5{break-before:page}
   .ledger button{min-height:0; padding:3px 8px}
-  .ledger button.now{background:transparent; border-color:transparent}
-  .ledger button:not(.on) .m{color:transparent; border-bottom:2px solid var(--ink)}
-  .ledger button:not(.on) .bar{background:transparent; border:2px dashed var(--line)}
+  .ledger .row.now{background:transparent; border-color:transparent}
+  .ledger .row:not(.on) .m{color:transparent; border-bottom:2px solid var(--ink)}
+  .ledger .row:not(.on) .bar{background:transparent; border:2px dashed var(--line)}
+  .ledger .mew{display:none !important}
+  .ledger .row .m{display:block !important}
+  .ledger .row.fixed .m::after{content:none}
   .opts button, .opts button.right, .opts button.wrong{
     background:#fff; color:var(--ink); border-color:var(--ink); text-decoration:none; opacity:1 !important; min-height:0;
   }
@@ -342,6 +355,8 @@ details li{margin-bottom:4px}
       <div class="bank-btns">
         <button class="btn" type="button" id="more">1년 더 일하기</button>
         <button class="btn ghost" type="button" id="reset">처음부터</button>
+        <button class="btn ghost" type="button" id="edit-amt" aria-pressed="false">금액 고치기</button>
+        <button class="btn ghost" type="button" id="undo-amt" hidden>계산한 금액으로 되돌리기</button>
       </div>
     </div>
     <p class="note">쉽게 배우려고 월급이 그대로라고 생각하고 계산했어요. 월급이 오르면 퇴직금도 더 많아져요.</p>
@@ -481,6 +496,7 @@ details li{margin-bottom:4px}
       <h3>지도 방법</h3>
       <ul>
         <li>2단계는 단추를 한 번 누를 때마다 “몇 년 일했나요? 얼마가 됐나요?”를 함께 소리 내어 읽습니다.</li>
+        <li>통장의 “금액 고치기”를 누르면 해마다 쌓인 금액을 만 원 단위로 직접 고칠 수 있습니다. 월급이 오르는 경우나 실제 퇴직금 예시를 보여 줄 때 쓰세요. “계산한 금액으로 되돌리기”를 누르면 원래대로 돌아갑니다.</li>
         <li>문제는 틀려도 다시 고를 수 있습니다. 틀리면 힌트가 나오니 식을 함께 읽어 주세요.</li>
         <li>듣기 단추는 기기의 한국어 음성이 있을 때만 나타납니다.</li>
         <li>6단계는 “퇴직금을 주세요.” 말하기와 1350 전화 걸기를 역할놀이로 연습하면 좋습니다.</li>
@@ -557,18 +573,30 @@ details li{margin-bottom:4px}
   ledger.innerHTML = '<li class="cols" aria-hidden="true"><span>일한 해</span><span>쌓인 퇴직금</span><span>금액</span></li>';
   for(var i=1;i<=MAXY;i++){
     var li = document.createElement('li');
+    li.className = 'row'; li.dataset.y = i;
     li.innerHTML = '<button type="button" data-y="'+i+'"><span class="y">'+i+'년</span>'+
-      '<span class="track"><span class="bar" style="width:'+(i*10)+'%"></span></span><span class="m"></span></button>';
+      '<span class="track"><span class="bar" style="width:'+(i*10)+'%"></span></span></button>'+
+      '<span class="m"></span>'+
+      '<label class="mew" for="amt-'+i+'" hidden><input class="me" id="amt-'+i+'" type="number" inputmode="numeric" min="0" max="99999" step="1" aria-label="'+i+'년 퇴직금, 만 원"> 만 원</label>';
     ledger.appendChild(li);
   }
+  var custom = {}, editing = false;
+  function amt(y){ return custom[y] != null ? custom[y] : wage*y; }
   function renderBank(){
     $$('.wages button').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.wage === wage)); });
-    $$('#ledger button').forEach(function(b){
-      var y = +b.dataset.y;
-      b.classList.toggle('on', y <= year);
-      b.classList.toggle('now', y === year);
-      $('.m', b).textContent = won(wage*y);
-      b.setAttribute('aria-label', y+'년 일하면 '+won(wage*y));
+    var top = 0, k;
+    for(k=1;k<=MAXY;k++) top = Math.max(top, amt(k));
+    $$('#ledger .row').forEach(function(row){
+      var y = +row.dataset.y, b = $('button', row), inp = $('.me', row);
+      row.classList.toggle('on', y <= year);
+      row.classList.toggle('now', y === year);
+      row.classList.toggle('fixed', custom[y] != null);
+      $('.m', row).textContent = won(amt(y));
+      $('.m', row).hidden = editing;
+      $('.mew', row).hidden = !editing;
+      if(document.activeElement !== inp) inp.value = amt(y);
+      $('.bar', row).style.width = (top ? Math.max(2, amt(y)/top*100) : 0) + '%';
+      b.setAttribute('aria-label', y+'년 일하면 '+won(amt(y)));
       if(A && y <= year && y > prevYear) A({targets:$('.bar', b), scaleX:[0,1], duration:750, delay:(y-prevYear-1)*70, easing:'easeOutElastic(1, .7)'});
     });
     if(year === 0){
@@ -578,10 +606,14 @@ details li{margin-bottom:4px}
       $('#r-calc').textContent = '1년을 채워야 퇴직금이 생겨요.';
     }else{
       $('#r-year').textContent = year + '년 일하면';
-      countTo($('#r-amt'), '퇴직금 ', wage*year);
+      countTo($('#r-amt'), '퇴직금 ', amt(year));
       if(year !== prevYear) pop($('#r-amt'));
-      $('#r-calc').textContent = won(wage) + ' × ' + year + '년 = ' + won(wage*year);
+      $('#r-calc').textContent = custom[year] != null ? '직접 고친 금액이에요.' :
+        won(wage) + ' × ' + year + '년 = ' + won(wage*year);
     }
+    $('#edit-amt').setAttribute('aria-pressed', String(editing));
+    $('#edit-amt').textContent = editing ? '고치기 끝내기' : '금액 고치기';
+    $('#undo-amt').hidden = Object.keys(custom).length === 0;
     prevYear = year;
     $('#more').disabled = year >= MAXY;
     $('#more').textContent = year >= MAXY ? '10년을 모두 일했어요' : '1년 더 일하기';
@@ -597,6 +629,15 @@ details li{margin-bottom:4px}
   });
   $('#more').addEventListener('click', function(){ if(year < MAXY){ year++; renderBank(); } });
   $('#reset').addEventListener('click', function(){ year = 0; renderBank(); });
+  ledger.addEventListener('input', function(e){
+    var inp = e.target.closest('.me'); if(!inp) return;
+    var y = +inp.closest('.row').dataset.y, v = Math.floor(+inp.value);
+    if(inp.value === '' || !(v >= 0 && v <= 99999) || v === wage*y) delete custom[y];
+    else custom[y] = v;
+    renderBank();
+  });
+  $('#edit-amt').addEventListener('click', function(){ editing = !editing; renderBank(); });
+  $('#undo-amt').addEventListener('click', function(){ custom = {}; renderBank(); });
   renderBank();
 
   /* ---------- 문제 ---------- */
