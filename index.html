@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ko">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>퇴직금 통장 학습지</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 한 줄로 내려가는 큰 글씨 학습지. 통장 장부(연차별 줄)가 중심, 나머지는 조용하게. */
+:root{
+  --bg:#f3f6fb; --surface:#ffffff; --ink:#14243f; --muted:#4a5a76; --line:#cdd7e6;
+  --accent:#2649a6; --accent-soft:#e1e9fb; --on-accent:#ffffff;
+  --gold:#e6b43c; --gold-soft:#fbf1d2; --gold-ink:#5f4300;
+  --ok:#17693f; --ok-soft:#dff3e7; --retry:#a04a06; --retry-soft:#fdebd8;
+  --display:"Jua","Noto Sans KR","Malgun Gothic",sans-serif;
+  --body:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131a27; --surface:#1c2536; --ink:#eef2fa; --muted:#aeb9cd; --line:#36435e;
+    --accent:#93b2ff; --accent-soft:#25345a; --on-accent:#0f1830;
+    --gold:#e6b43c; --gold-soft:#3b3115; --gold-ink:#ffe39c;
+    --ok:#74d6a0; --ok-soft:#173627; --retry:#ffb574; --retry-soft:#3c2a16;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131a27; --surface:#1c2536; --ink:#eef2fa; --muted:#aeb9cd; --line:#36435e;
+  --accent:#93b2ff; --accent-soft:#25345a; --on-accent:#0f1830;
+  --gold:#e6b43c; --gold-soft:#3b3115; --gold-ink:#ffe39c;
+  --ok:#74d6a0; --ok-soft:#173627; --retry:#ffb574; --retry-soft:#3c2a16;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--body);
+  font-size:19px; line-height:1.75; word-break:keep-all;
+  padding-block:28px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.page{max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:44px}
+h1,h2,h3{font-family:var(--display); font-weight:400; line-height:1.3; margin:0; text-wrap:balance}
+h1{font-size:2.3rem}
+h2{font-size:1.75rem}
+h3{font-size:1.3rem}
+p{margin:0}
+b,strong{font-weight:700}
+.mark{background:var(--gold-soft); color:var(--gold-ink); padding:0 .25em; border-radius:4px; font-weight:700}
+
+/* 머리말 */
+.top{display:flex; flex-direction:column; gap:16px}
+.top .lead{font-size:1.15rem; color:var(--muted)}
+.who{display:flex; flex-wrap:wrap; gap:12px}
+.who label{display:flex; align-items:center; gap:8px; font-weight:700; flex:1 1 220px; min-width:0}
+.who input{
+  flex:1; min-width:0; font:inherit; color:var(--ink); background:var(--surface);
+  border:2px solid var(--line); border-radius:10px; padding:8px 12px; min-height:52px;
+}
+
+/* 단계 */
+section{display:flex; flex-direction:column; gap:18px}
+.head{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px}
+.step{
+  font-family:var(--display); font-size:1.05rem; background:var(--accent); color:var(--on-accent);
+  padding:2px 14px; border-radius:999px; white-space:nowrap;
+}
+.head h2{flex:1 1 260px; min-width:0}
+.listen{
+  font:inherit; font-size:1rem; font-weight:700; color:var(--accent); background:transparent;
+  border:2px solid var(--accent); border-radius:999px; padding:4px 16px; min-height:44px; cursor:pointer;
+}
+.listen[aria-pressed="true"]{background:var(--accent); color:var(--on-accent)}
+
+button{font-family:var(--body)}
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible{
+  outline:4px solid var(--gold); outline-offset:2px;
+}
+
+/* 핵심 세 가지 */
+.facts{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px}
+.facts li{background:var(--surface); border:2px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:8px}
+.facts svg{width:56px; height:56px}
+.facts .big{font-family:var(--display); font-size:1.3rem; line-height:1.35}
+.facts .small{color:var(--muted); font-size:1rem; line-height:1.6}
+.ico-line{stroke:var(--accent); fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
+.ico-fill{fill:var(--gold); stroke:var(--gold-ink); stroke-width:2}
+.ico-soft{fill:var(--accent-soft); stroke:var(--accent); stroke-width:3; stroke-linejoin:round}
+
+.formula{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 14px;
+  background:var(--gold-soft); color:var(--gold-ink); border-radius:14px; padding:16px;
+  font-family:var(--display); font-size:1.45rem; text-align:center;
+}
+.formula span.box{background:var(--surface); color:var(--ink); border:2px solid var(--gold); border-radius:10px; padding:2px 14px}
+
+/* 통장 */
+.bank{background:var(--surface); border:2px solid var(--accent); border-radius:16px; overflow:hidden}
+.bank-top{background:var(--accent); color:var(--on-accent); padding:14px 18px; display:flex; flex-direction:column; gap:10px}
+.bank-top .ttl{font-family:var(--display); font-size:1.25rem}
+.wages{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.wages .lbl{font-weight:700; margin-right:4px}
+.wages button{
+  font-size:1rem; font-weight:700; min-height:46px; padding:4px 14px; border-radius:10px; cursor:pointer;
+  background:transparent; color:var(--on-accent); border:2px solid var(--on-accent);
+}
+.wages button[aria-pressed="true"]{background:var(--on-accent); color:var(--accent)}
+.readout{padding:18px; display:flex; flex-direction:column; gap:4px; border-bottom:2px dashed var(--line); text-align:center}
+.readout .yr{font-size:1.15rem; font-weight:700}
+.readout .amt{font-family:var(--display); font-size:2.6rem; line-height:1.2; color:var(--accent); font-variant-numeric:tabular-nums}
+.readout .calc{color:var(--muted); font-variant-numeric:tabular-nums}
+.ledger{list-style:none; margin:0; padding:10px 12px; display:flex; flex-direction:column; gap:4px}
+.ledger .cols, .ledger button{
+  display:grid; grid-template-columns:4.2em minmax(0,1fr) 7.4em; gap:10px; align-items:center; width:100%;
+}
+.ledger .cols{font-size:.9rem; font-weight:700; color:var(--muted); padding:0 8px}
+.ledger .cols span:last-child{text-align:right}
+.ledger button{
+  font-size:1.05rem; color:var(--ink); background:transparent; border:2px solid transparent; border-radius:10px;
+  padding:6px 8px; min-height:46px; cursor:pointer; text-align:left;
+}
+.ledger button .y{font-weight:700}
+.ledger button .track{height:22px; border-radius:6px; background:var(--bg); overflow:hidden; display:block}
+.ledger button .bar{display:block; height:100%; border-radius:6px; background:var(--line)}
+.ledger button .m{text-align:right; font-variant-numeric:tabular-nums; color:var(--muted)}
+.ledger button .bar{transform-origin:left center}
+.trace{align-self:flex-start}
+.ledger button.on .bar{background:var(--gold)}
+.ledger button.on .m{color:var(--ink); font-weight:700}
+.ledger button.now{border-color:var(--accent); background:var(--accent-soft)}
+.bank-btns{display:flex; flex-wrap:wrap; gap:10px; padding:14px 18px 18px}
+.btn{
+  font-size:1.15rem; font-weight:700; min-height:58px; padding:8px 22px; border-radius:12px; cursor:pointer;
+  background:var(--accent); color:var(--on-accent); border:2px solid var(--accent); flex:1 1 200px;
+}
+.btn.ghost{background:transparent; color:var(--accent); flex:0 1 auto}
+.btn:disabled{opacity:.45; cursor:default}
+.note{color:var(--muted); font-size:1rem}
+
+/* 문제 */
+.qs{display:flex; flex-direction:column; gap:16px}
+.q{background:var(--surface); border:2px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px}
+.q .n{font-family:var(--display); color:var(--accent); font-size:1.1rem}
+.q .text{font-size:1.15rem; font-weight:500}
+.opts{display:flex; flex-wrap:wrap; gap:10px}
+.opts button{
+  flex:1 1 140px; font-size:1.2rem; font-weight:700; min-height:60px; padding:8px 14px; border-radius:12px; cursor:pointer;
+  background:var(--surface); color:var(--ink); border:2px solid var(--accent);
+}
+.opts button.right{background:var(--ok-soft); border-color:var(--ok); color:var(--ok); opacity:1}
+.opts button.wrong{background:var(--retry-soft); border-color:var(--retry); color:var(--retry); text-decoration:line-through}
+.opts button:disabled{cursor:default}
+.opts button:disabled:not(.right):not(.wrong){opacity:.5}
+.fb{font-weight:700; border-radius:10px; padding:10px 14px}
+.fb.good{background:var(--ok-soft); color:var(--ok)}
+.fb.again{background:var(--retry-soft); color:var(--retry)}
+
+/* 연금 흐름 */
+.flow{list-style:none; margin:0; padding:0; display:flex; gap:34px; align-items:stretch}
+.flow li{
+  position:relative; flex:1 1 0; min-width:0; background:var(--surface); border:2px solid var(--line); border-radius:14px;
+  padding:14px 12px; text-align:center; display:flex; flex-direction:column; gap:4px; align-items:center;
+}
+.flow li b{font-family:var(--display); font-weight:400; font-size:1.2rem; line-height:1.3}
+.flow li span{font-size:.95rem; color:var(--muted); line-height:1.5}
+.flow li:not(:last-child)::after{
+  content:"→"; position:absolute; right:-30px; top:50%; transform:translateY(-50%);
+  font-size:1.6rem; font-weight:700; color:var(--accent); line-height:1;
+}
+.flow li.safe{border-color:var(--accent); background:var(--accent-soft)}
+@media (max-width:640px){
+  .flow{flex-direction:column; gap:38px}
+  .flow li:not(:last-child)::after{content:"↓"; right:auto; left:50%; top:auto; bottom:-34px; transform:translateX(-50%)}
+}
+.kinds{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:0; padding:0; list-style:none}
+.kinds li{border-top:4px solid var(--accent); padding-top:10px; display:flex; flex-direction:column; gap:4px}
+.kinds .abbr{font-size:.9rem; font-weight:700; color:var(--muted); letter-spacing:.04em}
+.kinds .nm{font-family:var(--display); font-size:1.25rem; line-height:1.3}
+.kinds p{font-size:1rem; line-height:1.65}
+
+.pay{background:var(--surface); border:2px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:14px}
+.pay .opts button[aria-pressed="true"]{background:var(--accent); color:var(--on-accent)}
+.payout{background:var(--gold-soft); color:var(--gold-ink); border-radius:12px; padding:16px; text-align:center; display:flex; flex-direction:column; gap:2px}
+.payout .a{font-family:var(--display); font-size:2rem; line-height:1.25; font-variant-numeric:tabular-nums}
+
+/* 도움, 내 생각 */
+.help{list-style:none; counter-reset:h; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.help li{counter-increment:h; display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px; align-items:start}
+.help li::before{
+  content:counter(h); font-family:var(--display); width:40px; height:40px; border-radius:50%;
+  background:var(--accent); color:var(--on-accent); display:grid; place-items:center; line-height:1;
+}
+.tel{font-family:var(--display); font-size:1.5rem; color:var(--accent); user-select:all}
+.checks{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px}
+.checks label{
+  display:flex; align-items:center; gap:12px; background:var(--surface); border:2px solid var(--line);
+  border-radius:12px; padding:10px 14px; min-height:58px; cursor:pointer; font-weight:500;
+}
+.checks input{width:26px; height:26px; flex:none; accent-color:var(--accent)}
+textarea{
+  width:100%; min-height:120px; font:inherit; color:var(--ink); background:var(--surface);
+  border:2px solid var(--line); border-radius:12px; padding:12px 14px; resize:vertical;
+}
+.field{display:flex; flex-direction:column; gap:8px; font-weight:700}
+
+/* 결과 */
+.score{background:var(--accent-soft); border-radius:16px; padding:22px 18px; text-align:center; display:flex; flex-direction:column; gap:10px; align-items:center}
+.stars{display:flex; flex-wrap:wrap; justify-content:center; gap:6px}
+.stars svg{width:34px; height:34px}
+.stars .off{fill:var(--surface); stroke:var(--line); stroke-width:2}
+.stars .on{fill:var(--gold); stroke:var(--gold-ink); stroke-width:2}
+.score .cnt{font-family:var(--display); font-size:1.6rem}
+
+details{border:2px solid var(--line); border-radius:14px; padding:14px 18px; font-size:.95rem; line-height:1.7}
+summary{font-weight:700; cursor:pointer; font-size:1.05rem}
+details h3{font-family:var(--body); font-weight:700; font-size:1rem; margin-top:14px}
+details ul{margin:6px 0 0; padding-left:1.2em}
+details li{margin-bottom:4px}
+
+@media (max-width:480px){
+  body{font-size:18px}
+  h1{font-size:1.9rem}
+  .readout .amt{font-size:2.1rem}
+  .ledger .cols, .ledger button{grid-template-columns:3.4em minmax(0,1fr) 6.6em; gap:8px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .ledger button .bar{transition:background-color .25s}
+}
+</style>
+
+<div class="page">
+
+  <header class="top">
+    <h1>퇴직금 통장 학습지</h1>
+    <p class="lead">일을 그만둘 때 받는 돈, 퇴직금을 알아봐요. 해마다 얼마나 쌓이는지, 퇴직연금은 무엇인지도 배워요.</p>
+    <div class="who">
+      <label for="stu-name">이름 <input id="stu-name" type="text" autocomplete="off" placeholder="이름을 써요"></label>
+      <label for="stu-date">날짜 <input id="stu-date" type="date"></label>
+    </div>
+  </header>
+
+  <!-- 1단계 -->
+  <section id="s1">
+    <div class="head">
+      <span class="step">1단계</span>
+      <h2>퇴직금이 뭐예요?</h2>
+      <button class="listen" type="button" data-say="s1" aria-pressed="false">듣기</button>
+    </div>
+    <div class="read" data-read="s1">
+      <p>회사에서 오래 일하고 <span class="mark">그만둘 때</span> 받는 돈이에요. 월급과는 따로 받아요.</p>
+    </div>
+    <ul class="facts" data-read="s1">
+      <li>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect class="ico-soft" x="8" y="12" width="40" height="36" rx="5"/><path class="ico-line" d="M8 22h40M18 8v8M38 8v8"/><path class="ico-line" d="M20 35l6 6 11-12"/></svg>
+        <span class="big">1년 넘게 일해야 받아요</span>
+        <span class="small">1년이 안 되면 퇴직금이 없어요.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle class="ico-soft" cx="28" cy="28" r="20"/><path class="ico-line" d="M28 16v12l8 6"/></svg>
+        <span class="big">일주일에 15시간 넘게 일해야 받아요</span>
+        <span class="small">아르바이트도 조건이 맞으면 받을 수 있어요.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect class="ico-fill" x="6" y="30" width="44" height="14" rx="3"/><rect class="ico-fill" x="10" y="18" width="36" height="12" rx="3"/><circle class="ico-soft" cx="28" cy="37" r="4"/></svg>
+        <span class="big">1년에 한 달 월급만큼 쌓여요</span>
+        <span class="small">오래 일할수록 퇴직금이 많아져요.</span>
+      </li>
+    </ul>
+    <div class="formula" data-read="s1" aria-label="월급 곱하기 일한 해는 퇴직금">
+      <span class="box">한 달 월급</span> × <span class="box">일한 해</span> = <span class="box">퇴직금</span>
+    </div>
+  </section>
+
+  <!-- 2단계 -->
+  <section id="s2">
+    <div class="head">
+      <span class="step">2단계</span>
+      <h2>해마다 퇴직금이 쌓여요</h2>
+      <button class="listen" type="button" data-say="s2" aria-pressed="false">듣기</button>
+    </div>
+    <p data-read="s2">아래 <span class="mark">1년 더 일하기</span> 단추를 눌러 보세요. 통장에 퇴직금이 한 줄씩 쌓여요.</p>
+
+    <div class="bank">
+      <div class="bank-top">
+        <span class="ttl">나의 퇴직금 통장</span>
+        <div class="wages" role="group" aria-label="한 달 월급 고르기">
+          <span class="lbl">한 달 월급</span>
+          <button type="button" data-wage="150" aria-pressed="false">150만 원</button>
+          <button type="button" data-wage="200" aria-pressed="true">200만 원</button>
+          <button type="button" data-wage="250" aria-pressed="false">250만 원</button>
+          <button type="button" data-wage="300" aria-pressed="false">300만 원</button>
+        </div>
+      </div>
+      <div class="readout" aria-live="polite">
+        <span class="yr" id="r-year"></span>
+        <span class="amt" id="r-amt"></span>
+        <span class="calc" id="r-calc"></span>
+      </div>
+      <ol class="ledger" id="ledger" aria-label="일한 해마다 쌓인 퇴직금"></ol>
+      <div class="bank-btns">
+        <button class="btn" type="button" id="more">1년 더 일하기</button>
+        <button class="btn ghost" type="button" id="reset">처음부터</button>
+      </div>
+    </div>
+    <p class="note">쉽게 배우려고 월급이 그대로라고 생각하고 계산했어요. 월급이 오르면 퇴직금도 더 많아져요.</p>
+  </section>
+
+  <!-- 3단계 -->
+  <section id="s3">
+    <div class="head">
+      <span class="step">3단계</span>
+      <h2>퇴직금을 계산해 봐요</h2>
+    </div>
+    <div class="formula" aria-label="월급 곱하기 일한 해는 퇴직금">
+      <span class="box">한 달 월급</span> × <span class="box">일한 해</span> = <span class="box">퇴직금</span>
+    </div>
+    <div class="qs" id="calc-qs"></div>
+  </section>
+
+  <!-- 4단계 -->
+  <section id="s4">
+    <div class="head">
+      <span class="step">4단계</span>
+      <h2>퇴직연금을 알아봐요</h2>
+      <button class="listen" type="button" data-say="s4" aria-pressed="false">듣기</button>
+    </div>
+    <div class="read" data-read="s4">
+      <p>퇴직연금은 내 퇴직금을 <span class="mark">회사 밖 금융회사</span>에 미리 맡겨 두는 제도예요. 금융회사는 은행, 증권회사, 보험회사예요.</p>
+      <p>회사가 문을 닫아도 내 퇴직금은 안전해요. 나이가 들면 <span class="mark">연금</span>으로 매달 나누어 받을 수 있어요.</p>
+    </div>
+
+    <h3>퇴직금이 가는 길</h3>
+    <ol class="flow" data-read="s4">
+      <li><b>회사</b><span>내가 일하는 동안 퇴직금을 맡겨요.</span></li>
+      <li class="safe"><b>금융회사</b><span>퇴직금을 안전하게 보관해요.</span></li>
+      <li><b>내 퇴직금 통장</b><span>회사를 그만두면 이 통장으로 받아요.</span></li>
+      <li><b>55세부터 연금</b><span>매달 나누어 받을 수 있어요.</span></li>
+    </ol>
+
+    <button class="btn ghost trace" type="button" id="trace" hidden>길 따라가기</button>
+
+    <h3>퇴직연금 세 가지</h3>
+    <ul class="kinds" data-read="s4">
+      <li>
+        <span class="abbr">DB · 확정급여형</span>
+        <span class="nm">받을 돈이 정해진 것</span>
+        <p>회사가 돈을 맡기고 관리해요. 나는 정해진 퇴직금을 받아요.</p>
+      </li>
+      <li>
+        <span class="abbr">DC · 확정기여형</span>
+        <span class="nm">해마다 내 계좌에 넣어 주는 것</span>
+        <p>회사가 해마다 한 달 월급만큼 내 계좌에 넣어 줘요. 그 돈을 어디에 맡길지 내가 골라요.</p>
+      </li>
+      <li>
+        <span class="abbr">IRP · 개인형 퇴직연금</span>
+        <span class="nm">내 퇴직금 통장</span>
+        <p>회사를 그만둘 때 퇴직금을 받는 내 통장이에요. 다른 회사로 옮겨도 계속 쓸 수 있어요.</p>
+      </li>
+    </ul>
+
+    <h3>어떻게 받을까요?</h3>
+    <div class="pay">
+      <p>한 달 월급 200만 원을 받고 <b>30년</b> 일했어요. 퇴직금은 <b>6,000만 원</b>이에요. 받는 방법을 골라 보세요.</p>
+      <div class="opts" role="group" aria-label="퇴직금 받는 방법">
+        <button type="button" data-pay="0" aria-pressed="false">한 번에 받기</button>
+        <button type="button" data-pay="5" aria-pressed="false">5년 동안</button>
+        <button type="button" data-pay="10" aria-pressed="true">10년 동안</button>
+        <button type="button" data-pay="20" aria-pressed="false">20년 동안</button>
+      </div>
+      <div class="payout" aria-live="polite">
+        <span id="p-how"></span>
+        <span class="a" id="p-amt"></span>
+        <span id="p-tip"></span>
+      </div>
+      <p class="note">쉽게 배우려고 이자와 세금은 빼고 계산했어요.</p>
+    </div>
+  </section>
+
+  <!-- 5단계 -->
+  <section id="s5">
+    <div class="head">
+      <span class="step">5단계</span>
+      <h2>맞으면 ○, 틀리면 ✕</h2>
+    </div>
+    <div class="qs" id="ox-qs"></div>
+  </section>
+
+  <!-- 6단계 -->
+  <section id="s6">
+    <div class="head">
+      <span class="step">6단계</span>
+      <h2>퇴직금을 못 받았다면?</h2>
+      <button class="listen" type="button" data-say="s6" aria-pressed="false">듣기</button>
+    </div>
+    <p data-read="s6">회사는 내가 그만둔 날부터 <span class="mark">14일 안에</span> 퇴직금을 줘야 해요. 못 받았다면 이렇게 해요.</p>
+    <ol class="help" data-read="s6">
+      <li><span>가족이나 선생님처럼 믿을 수 있는 어른에게 말해요.</span></li>
+      <li><span>회사에 “퇴직금을 주세요.” 하고 말해요.</span></li>
+      <li><span>그래도 못 받으면 고용노동부에 전화해요. 전화번호는 <span class="tel">1350</span> 이에요.</span></li>
+    </ol>
+
+    <h3>내 생각 쓰기</h3>
+    <p>퇴직금을 받으면 어떻게 하고 싶나요? 모두 골라 보세요.</p>
+    <div class="checks">
+      <label for="c1"><input type="checkbox" id="c1"> 통장에 저축하기</label>
+      <label for="c2"><input type="checkbox" id="c2"> 연금으로 나누어 받기</label>
+      <label for="c3"><input type="checkbox" id="c3"> 다음 일을 구할 때까지 생활비로 쓰기</label>
+      <label for="c4"><input type="checkbox" id="c4"> 가족이나 선생님과 의논하기</label>
+    </div>
+    <label class="field" for="my-plan">오늘 배운 것을 한 문장으로 써 보세요.
+      <textarea id="my-plan" placeholder="예) 1년 넘게 일하면 퇴직금을 받을 수 있다."></textarea>
+    </label>
+  </section>
+
+  <!-- 결과 -->
+  <section id="result">
+    <div class="score" aria-live="polite">
+      <h2>오늘의 별</h2>
+      <div class="stars" id="stars" aria-hidden="true"></div>
+      <span class="cnt" id="cnt"></span>
+      <span id="cheer"></span>
+    </div>
+
+    <details>
+      <summary>선생님용 안내</summary>
+      <h3>학습 목표</h3>
+      <ul>
+        <li>퇴직금의 뜻과 받는 조건(1년 이상, 주 15시간 이상)을 말할 수 있다.</li>
+        <li>일한 해에 따라 퇴직금이 늘어나는 것을 알고 간단히 계산할 수 있다.</li>
+        <li>퇴직연금이 퇴직금을 회사 밖에 안전하게 맡기는 제도임을 안다.</li>
+      </ul>
+      <h3>쉽게 바꾼 내용</h3>
+      <ul>
+        <li>실제 퇴직금은 “1일 평균임금 × 30일 × (재직일수 ÷ 365)”로 계산합니다. 평균임금은 퇴직 전 3개월 임금 기준입니다. 학습지에서는 “한 달 월급 × 일한 해”로 줄였습니다.</li>
+        <li>월급은 계산하기 쉬운 예시 금액입니다. 2026년 최저임금은 시급 10,320원, 주 40시간 기준 월 2,156,880원입니다. 학생의 실습처 임금에 맞추어 통장의 월급 단추를 바꿔 지도하세요.</li>
+        <li>퇴직연금 받는 방법 계산에서는 운용 수익, 수수료, 세금을 뺐습니다. 실제로는 연금으로 받으면 퇴직소득세가 줄어듭니다.</li>
+        <li>55세 전에 퇴직하면 퇴직금은 원칙적으로 IRP 계좌로 받습니다. 금액이 300만 원 이하인 경우 등 예외가 있습니다.</li>
+      </ul>
+      <h3>지도 방법</h3>
+      <ul>
+        <li>2단계는 단추를 한 번 누를 때마다 “몇 년 일했나요? 얼마가 됐나요?”를 함께 소리 내어 읽습니다.</li>
+        <li>문제는 틀려도 다시 고를 수 있습니다. 틀리면 힌트가 나오니 식을 함께 읽어 주세요.</li>
+        <li>듣기 단추는 기기의 한국어 음성이 있을 때만 나타납니다.</li>
+        <li>6단계는 “퇴직금을 주세요.” 말하기와 1350 전화 걸기를 역할놀이로 연습하면 좋습니다.</li>
+        <li>입력한 이름과 답은 저장되지 않습니다. 결과는 화면을 찍어 보관하세요.</li>
+      </ul>
+      <h3>근거</h3>
+      <ul>
+        <li>근로자퇴직급여 보장법 제4조, 제8조, 제9조(퇴직금 제도, 14일 이내 지급)</li>
+        <li>고용노동부 고객상담센터 1350</li>
+        <li>애니메이션 오픈 소스: anime.js (MIT, github.com/juliangarnier/anime), canvas-confetti (ISC, github.com/catdad/canvas-confetti)</li>
+      </ul>
+    </details>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+<script>
+(function(){
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+
+  // 금액 표시 (만 원 단위)
+  function won(man){
+    if(man === 0) return '0원';
+    var eok = Math.floor(man/10000), rest = man % 10000, s = '';
+    if(eok) s += eok + '억 ';
+    if(rest) s += rest.toLocaleString('ko-KR') + '만 ';
+    return s + '원';
+  }
+
+  // 애니메이션 (anime.js, canvas-confetti). 움직임 줄이기 설정이면 모두 끔.
+  var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var A = (!RM && window.anime) ? window.anime : null;
+  function stopCount(el){ if(el.__a){ el.__a.pause(); el.__a = null; } }
+  function countTo(el, pre, to){
+    var from = +el.dataset.v || 0;
+    stopCount(el); el.dataset.v = to;
+    if(!A || from === to){ el.textContent = pre + won(to); return; }
+    var o = {v: from};
+    el.__a = A({targets:o, v:to, duration:650, easing:'easeOutExpo',
+      update:function(){ el.textContent = pre + won(Math.round(o.v)); },
+      complete:function(){ el.textContent = pre + won(to); }});
+  }
+  function pop(el){ if(A) A({targets:el, scale:[1,1.1,1], duration:420, easing:'easeOutQuad'}); }
+  function shake(el){ if(A) A({targets:el, translateX:[0,-8,8,-5,5,0], duration:420, easing:'easeInOutSine'}); }
+  function burst(el, big){
+    if(RM || !window.confetti) return;
+    try{
+      var r = el.getBoundingClientRect();
+      window.confetti({particleCount: big?170:36, spread: big?110:55, startVelocity: big?45:26, ticks: big?220:120,
+        origin:{x:(r.left+r.width/2)/window.innerWidth, y:(r.top+r.height/2)/window.innerHeight},
+        colors:['#e6b43c','#2649a6','#74d6a0','#f7d774'], disableForReducedMotion:true});
+    }catch(e){}
+  }
+
+  // 날짜 기본값
+  try{
+    var d = new Date(), z = function(n){ return (n<10?'0':'')+n; };
+    $('#stu-date').value = d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());
+  }catch(e){}
+
+  /* ---------- 2단계: 통장 ---------- */
+  var wage = 200, year = 1, MAXY = 10, prevYear = 0;
+  var ledger = $('#ledger');
+  ledger.innerHTML = '<li class="cols" aria-hidden="true"><span>일한 해</span><span>쌓인 퇴직금</span><span>금액</span></li>';
+  for(var i=1;i<=MAXY;i++){
+    var li = document.createElement('li');
+    li.innerHTML = '<button type="button" data-y="'+i+'"><span class="y">'+i+'년</span>'+
+      '<span class="track"><span class="bar" style="width:'+(i*10)+'%"></span></span><span class="m"></span></button>';
+    ledger.appendChild(li);
+  }
+  function renderBank(){
+    $$('.wages button').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.wage === wage)); });
+    $$('#ledger button').forEach(function(b){
+      var y = +b.dataset.y;
+      b.classList.toggle('on', y <= year);
+      b.classList.toggle('now', y === year);
+      $('.m', b).textContent = won(wage*y);
+      b.setAttribute('aria-label', y+'년 일하면 '+won(wage*y));
+      if(A && y <= year && y > prevYear) A({targets:$('.bar', b), scaleX:[0,1], duration:750, delay:(y-prevYear-1)*70, easing:'easeOutElastic(1, .7)'});
+    });
+    if(year === 0){
+      $('#r-year').textContent = '아직 1년이 안 됐어요';
+      stopCount($('#r-amt')); $('#r-amt').dataset.v = '0';
+      $('#r-amt').textContent = '퇴직금 0원';
+      $('#r-calc').textContent = '1년을 채워야 퇴직금이 생겨요.';
+    }else{
+      $('#r-year').textContent = year + '년 일하면';
+      countTo($('#r-amt'), '퇴직금 ', wage*year);
+      if(year !== prevYear) pop($('#r-amt'));
+      $('#r-calc').textContent = won(wage) + ' × ' + year + '년 = ' + won(wage*year);
+    }
+    prevYear = year;
+    $('#more').disabled = year >= MAXY;
+    $('#more').textContent = year >= MAXY ? '10년을 모두 일했어요' : '1년 더 일하기';
+  }
+  $$('.wages button').forEach(function(b){ b.addEventListener('click', function(){ wage = +b.dataset.wage; renderBank(); }); });
+  ledger.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    year = +b.dataset.y; renderBank();
+  });
+  $('#more').addEventListener('click', function(){ if(year < MAXY){ year++; renderBank(); } });
+  $('#reset').addEventListener('click', function(){ year = 0; renderBank(); });
+  renderBank();
+
+  /* ---------- 문제 ---------- */
+  var calcQs = [
+    { q:'한 달 월급이 <b>200만 원</b>이에요. <b>1년</b> 일했어요. 퇴직금은 얼마일까요?',
+      opts:['100만 원','200만 원','400만 원'], a:1,
+      hint:'200만 원 × 1년을 계산해 봐요.', why:'200만 원 × 1년 = 200만 원이에요.' },
+    { q:'한 달 월급이 <b>200만 원</b>이에요. <b>3년</b> 일했어요. 퇴직금은 얼마일까요?',
+      opts:['200만 원','300만 원','600만 원'], a:2,
+      hint:'200만 원을 3번 더해 봐요. 200 + 200 + 200', why:'200만 원 × 3년 = 600만 원이에요.' },
+    { q:'한 달 월급이 <b>200만 원</b>이에요. <b>6개월</b>만 일하고 그만뒀어요. 퇴직금은 얼마일까요?',
+      opts:['0원','100만 원','200만 원'], a:0,
+      hint:'퇴직금은 얼마나 일해야 받을 수 있나요? 1단계를 다시 봐요.', why:'1년이 안 되면 퇴직금을 받을 수 없어요.' },
+    { q:'한 달 월급이 <b>250만 원</b>이에요. <b>4년</b> 일했어요. 퇴직금은 얼마일까요?',
+      opts:['500만 원','1,000만 원','2,500만 원'], a:1,
+      hint:'250만 원 × 4년을 계산해 봐요. 250 + 250 + 250 + 250', why:'250만 원 × 4년 = 1,000만 원이에요.' }
+  ];
+  var OX = ['○ 맞아요','✕ 아니에요'];
+  var oxQs = [
+    { q:'퇴직금은 회사를 그만둘 때 받는 돈이다.', a:0, hint:'1단계를 다시 읽어 봐요.', why:'퇴직금은 회사를 그만둘 때 받아요.' },
+    { q:'6개월만 일해도 퇴직금을 받을 수 있다.', a:1, hint:'몇 년 넘게 일해야 하나요?', why:'1년 넘게 일해야 받을 수 있어요.' },
+    { q:'오래 일할수록 퇴직금이 많아진다.', a:0, hint:'2단계 통장을 다시 봐요.', why:'1년에 한 달 월급만큼 쌓여요.' },
+    { q:'퇴직연금은 내 퇴직금을 회사 밖 금융회사에 맡겨 두는 제도이다.', a:0, hint:'4단계 “퇴직금이 가는 길”을 다시 봐요.', why:'은행 같은 금융회사가 안전하게 보관해요.' },
+    { q:'회사가 문을 닫으면 퇴직연금도 사라진다.', a:1, hint:'퇴직금을 어디에 맡겨 두었나요?', why:'회사 밖에 맡겨 두어서 안전해요.' },
+    { q:'퇴직연금은 55세부터 매달 나누어 받을 수 있다.', a:0, hint:'4단계 “퇴직금이 가는 길”의 마지막 칸을 봐요.', why:'55세부터 연금으로 받을 수 있어요.' }
+  ];
+  var TOTAL = calcQs.length + oxQs.length, solved = {};
+
+  function buildQuiz(box, qs, prefix){
+    qs.forEach(function(item, idx){
+      var id = prefix + idx, opts = item.opts || OX;
+      var div = document.createElement('div');
+      div.className = 'q';
+      div.innerHTML = '<span class="n">문제 '+(idx+1)+'</span><p class="text">'+item.q+'</p>'+
+        '<div class="opts" role="group" aria-label="답 고르기">'+
+        opts.map(function(o,i){ return '<button type="button" id="'+id+'-'+i+'" data-i="'+i+'">'+o+'</button>'; }).join('')+
+        '</div><p class="fb" role="status" hidden></p>';
+      var fb = $('.fb', div);
+      $$('.opts button', div).forEach(function(b){
+        b.addEventListener('click', function(){
+          fb.hidden = false;
+          if(+b.dataset.i === item.a){
+            b.classList.add('right');
+            $$('.opts button', div).forEach(function(x){ x.disabled = true; });
+            fb.className = 'fb good';
+            fb.textContent = '맞아요! ' + item.why;
+            solved[id] = true; renderScore(true);
+            pop(b); burst(b, Object.keys(solved).length === TOTAL);
+          }else{
+            b.classList.add('wrong'); b.disabled = true;
+            fb.className = 'fb again';
+            shake(b);
+            fb.textContent = '다시 생각해 봐요. ' + item.hint;
+          }
+        });
+      });
+      box.appendChild(div);
+    });
+  }
+  buildQuiz($('#calc-qs'), calcQs, 'cq');
+  buildQuiz($('#ox-qs'), oxQs, 'ox');
+
+  var STAR = '<svg viewBox="0 0 34 34"><path class="CLS" d="M17 3l4.3 8.8 9.7 1.4-7 6.8 1.7 9.6L17 25l-8.7 4.6 1.7-9.6-7-6.8 9.7-1.4z"/></svg>';
+  function renderScore(anim){
+    var n = Object.keys(solved).length, h = '';
+    for(var i=0;i<TOTAL;i++) h += STAR.replace('CLS', i<n ? 'on' : 'off');
+    $('#stars').innerHTML = h;
+    $('#cnt').textContent = '별 ' + n + '개 / ' + TOTAL + '개';
+    $('#cheer').textContent = n === 0 ? '문제를 풀면 별이 채워져요.' :
+      n < TOTAL ? '잘하고 있어요. 남은 문제도 풀어 봐요.' : '모든 문제를 풀었어요. 정말 잘했어요!';
+    if(anim && A && n) A({targets:$$('#stars svg')[n-1], scale:[0,1], rotate:[-90,0], duration:800, easing:'easeOutElastic(1, .6)'});
+  }
+  renderScore();
+
+  /* ---------- 4단계: 받는 방법 ---------- */
+  var PAYTOTAL = 6000;
+  function renderPay(yrs){
+    $$('[data-pay]').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.pay === yrs)); });
+    if(yrs === 0){
+      $('#p-how').textContent = '한 번에 모두 받으면';
+      stopCount($('#p-amt')); $('#p-amt').dataset.v = '0';
+      $('#p-amt').textContent = won(PAYTOTAL) + ' 한 번';
+      pop($('#p-amt'));
+      $('#p-tip').textContent = '큰돈이 한꺼번에 들어와요. 빨리 써 버리지 않게 조심해야 해요.';
+    }else{
+      $('#p-how').textContent = yrs + '년 동안 나누어 받으면';
+      countTo($('#p-amt'), '매달 ', PAYTOTAL/(yrs*12));
+      $('#p-tip').textContent = '월급처럼 매달 받아요. 세금도 덜 내요.';
+    }
+  }
+  $$('[data-pay]').forEach(function(b){ b.addEventListener('click', function(){ renderPay(+b.dataset.pay); }); });
+  renderPay(10);
+
+  /* ---------- 등장, 길 따라가기 ---------- */
+  if(A){
+    A({targets:'.facts li', opacity:[0,1], translateY:[18,0], delay:A.stagger(120), duration:600, easing:'easeOutCubic'});
+    var trace = $('#trace');
+    trace.hidden = false;
+    trace.addEventListener('click', function(){
+      A.remove('.flow li');
+      A({targets:'.flow li', scale:[{value:1.09, duration:260},{value:1, duration:380}], delay:A.stagger(520), easing:'easeOutQuad'});
+    });
+  }
+
+  /* ---------- 듣기 ---------- */
+  var synth = window.speechSynthesis, btns = $$('.listen');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    btns.forEach(function(b){ b.hidden = true; });
+  }else{
+    var stopAll = function(){ btns.forEach(function(b){ b.setAttribute('aria-pressed','false'); b.textContent = '듣기'; }); };
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var playing = b.getAttribute('aria-pressed') === 'true';
+        try{ synth.cancel(); }catch(e){}
+        stopAll();
+        if(playing) return;
+        var text = $$('[data-read="'+b.dataset.say+'"]').map(function(el){
+          return (el.getAttribute('aria-label') || el.innerText || '').replace(/\s+/g,' ');
+        }).join('. ');
+        try{
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = 'ko-KR'; u.rate = 0.85;
+          u.onend = u.onerror = stopAll;
+          b.setAttribute('aria-pressed','true'); b.textContent = '멈추기';
+          synth.speak(u);
+        }catch(e){ stopAll(); }
+      });
+    });
+  }
+})();
+</script>
