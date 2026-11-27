@@ -131,6 +131,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .ledger .row .m{text-align:right; font-variant-numeric:tabular-nums; color:var(--muted)}
 .ledger button .bar{transform-origin:left center}
 .trace{align-self:flex-start}
+a.btn{display:inline-flex; align-items:center; justify-content:center; text-decoration:none; text-align:center}
+.more-link{align-self:flex-start; flex:0 1 auto}
 .ledger .row.on .bar{background:var(--gold)}
 .ledger .row.on .m{color:var(--ink); font-weight:700}
 .ledger .row{display:grid; grid-template-columns:minmax(0,1fr) 7.4em; gap:10px; align-items:center; border:2px solid transparent; border-radius:10px; padding-right:8px}
@@ -253,7 +255,7 @@ details li{margin-bottom:4px}
   *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
   body{font-size:13pt; line-height:1.6; padding:0}
   .page{max-width:none; gap:22px}
-  .listen, .bank-btns, .trace, .print-btn, .fb, #result, .note,
+  .listen, .bank-btns, .trace, .print-btn, .more-link, .fb, #result, .note,
   .wages button[aria-pressed="false"], .wages .own:has(input:placeholder-shown){display:none !important}
   .who input, .wages .own input{border-width:0 0 2px 0; border-radius:0; background:transparent}
   .who input::placeholder, textarea::placeholder{color:transparent}
@@ -415,6 +417,8 @@ details li{margin-bottom:4px}
       </li>
     </ul>
 
+    <a class="btn ghost more-link" id="irp-link" href="https://claude.ai/artifact/JkmaD2pKgGnrENKKmtjsEg" target="_blank" rel="noopener">IRP 통장 더 배우기 →</a>
+
     <h3>어떻게 받을까요?</h3>
     <div class="pay">
       <p>한 달 월급 200만 원을 받고 <b>30년</b> 일했어요. 퇴직금은 <b>6,000만 원</b>이에요. 받는 방법을 골라 보세요.</p>
@@ -499,6 +503,7 @@ details li{margin-bottom:4px}
         <li>통장의 “금액 고치기”를 누르면 해마다 쌓인 금액을 만 원 단위로 직접 고칠 수 있습니다. 월급이 오르는 경우나 실제 퇴직금 예시를 보여 줄 때 쓰세요. “계산한 금액으로 되돌리기”를 누르면 원래대로 돌아갑니다.</li>
         <li>문제는 틀려도 다시 고를 수 있습니다. 틀리면 힌트가 나오니 식을 함께 읽어 주세요.</li>
         <li>듣기 단추는 기기의 한국어 음성이 있을 때만 나타납니다.</li>
+        <li>4단계의 “IRP 통장 더 배우기”를 누르면 IRP만 따로 다루는 학습지가 열립니다. 4단계를 마친 뒤 이어서 지도하세요.</li>
         <li>6단계는 “퇴직금을 주세요.” 말하기와 1350 전화 걸기를 역할놀이로 연습하면 좋습니다.</li>
         <li>“학습지 출력하기” 단추는 GitHub 주소로 열었을 때 나타납니다. 종이에는 통장에서 아직 쌍이지 않은 해의 금액이 빈칸으로 나와 손으로 쓸 수 있습니다. 월급과 일한 해를 먼저 맞춘 뒤 출력하세요.</li>
         <li>입력한 이름과 답은 저장되지 않습니다. 결과는 화면을 찍어 보관하세요.</li>
@@ -563,6 +568,7 @@ details li{margin-bottom:4px}
 
   // 출력 단추: 인쇄 창을 열 수 있는 웹 주소(GitHub Pages)에서만 보임
   if(document.documentElement.classList.contains('standalone')){
+    $('#irp-link').setAttribute('href', 'irp.html'); $('#irp-link').removeAttribute('target');
     $('#print-btn').hidden = false;
     $('#print-btn').addEventListener('click', function(){ window.print(); });
   }
