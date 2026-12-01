@@ -117,7 +117,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .readout .calc{color:var(--muted); font-variant-numeric:tabular-nums}
 .ledger{list-style:none; margin:0; padding:10px 12px; display:flex; flex-direction:column; gap:4px}
 .ledger .cols, .ledger button{
-  display:grid; grid-template-columns:4.2em minmax(0,1fr) 7.4em; gap:10px; align-items:center; width:100%;
+  display:grid; grid-template-columns:4.8em minmax(0,1fr) 7.4em; gap:10px; align-items:center; width:100%;
 }
 .ledger .cols{font-size:.9rem; font-weight:700; color:var(--muted); padding:0 8px}
 .ledger .cols span:last-child{text-align:right}
@@ -125,7 +125,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
   font-size:1.05rem; color:var(--ink); background:transparent; border:2px solid transparent; border-radius:10px;
   padding:6px 8px; min-height:46px; cursor:pointer; text-align:left;
 }
-.ledger button .y{font-weight:700}
+.ledger button .y{font-weight:700; display:flex; flex-direction:column; line-height:1.25}
+.ledger button .y .w{font-size:.74rem; font-weight:500; color:var(--muted); white-space:nowrap}
 .ledger button .track{height:22px; border-radius:6px; background:var(--bg); overflow:hidden; display:block}
 .ledger button .bar{display:block; height:100%; border-radius:6px; background:var(--line)}
 .ledger .row .m{text-align:right; font-variant-numeric:tabular-nums; color:var(--muted)}
@@ -137,7 +138,7 @@ a.btn{display:inline-flex; align-items:center; justify-content:center; text-deco
 .ledger .row.on .m{color:var(--ink); font-weight:700}
 .ledger .row{display:grid; grid-template-columns:minmax(0,1fr) 7.4em; gap:10px; align-items:center; border:2px solid transparent; border-radius:10px; padding-right:8px}
 .ledger .row.now{border-color:var(--accent); background:var(--accent-soft)}
-.ledger .row button{grid-template-columns:4.2em minmax(0,1fr)}
+.ledger .row button{grid-template-columns:4.8em minmax(0,1fr)}
 .ledger .mew{display:flex; align-items:center; gap:4px; font-size:.95rem; font-weight:700; white-space:nowrap}
 .ledger .me{
   flex:1; min-width:0; width:100%; font:inherit; text-align:right; min-height:40px; padding:2px 6px;
@@ -237,9 +238,9 @@ details li{margin-bottom:4px}
   body{font-size:18px}
   h1{font-size:1.9rem}
   .readout .amt{font-size:2.1rem}
-  .ledger .cols{grid-template-columns:3.4em minmax(0,1fr) 6.6em; gap:8px}
+  .ledger .cols{grid-template-columns:4.2em minmax(0,1fr) 6.6em; gap:8px}
   .ledger .row{grid-template-columns:minmax(0,1fr) 6.6em; gap:8px}
-  .ledger .row button{grid-template-columns:3.4em minmax(0,1fr); gap:8px}
+  .ledger .row button{grid-template-columns:4.2em minmax(0,1fr); gap:8px}
 }
 /* 출력 모드: 종이 학습지. 단추는 숨기고, 아직 안 쌍인 해는 빈칸으로 남겨 손으로 쓰게 함. */
 .print-btn{align-self:flex-start}
@@ -319,11 +320,11 @@ details li{margin-bottom:4px}
       <li>
         <svg viewBox="0 0 56 56" aria-hidden="true"><rect class="ico-fill" x="6" y="30" width="44" height="14" rx="3"/><rect class="ico-fill" x="10" y="18" width="36" height="12" rx="3"/><circle class="ico-soft" cx="28" cy="37" r="4"/></svg>
         <span class="big">1년에 한 달 월급만큼 쌓여요</span>
-        <span class="small">오래 일할수록 퇴직금이 많아져요.</span>
+        <span class="small">오래 일할수록, 월급이 오를수록 퇴직금이 많아져요.</span>
       </li>
     </ul>
-    <div class="formula" data-read="s1" aria-label="월급 곱하기 일한 해는 퇴직금">
-      <span class="box">한 달 월급</span> × <span class="box">일한 해</span> = <span class="box">퇴직금</span>
+    <div class="formula" data-read="s1" aria-label="그만둘 때 월급 곱하기 일한 해는 퇴직금">
+      <span class="box">그만둘 때 월급</span> × <span class="box">일한 해</span> = <span class="box">퇴직금</span>
     </div>
   </section>
 
@@ -339,13 +340,21 @@ details li{margin-bottom:4px}
     <div class="bank">
       <div class="bank-top">
         <span class="ttl">나의 퇴직금 통장</span>
-        <div class="wages" role="group" aria-label="한 달 월급 고르기">
-          <span class="lbl">한 달 월급</span>
+        <div class="wages" role="group" aria-label="첫 해 한 달 월급 고르기">
+          <span class="lbl">첫 해 월급</span>
           <button type="button" data-wage="150" aria-pressed="false">150만 원</button>
           <button type="button" data-wage="200" aria-pressed="true">200만 원</button>
           <button type="button" data-wage="250" aria-pressed="false">250만 원</button>
           <button type="button" data-wage="300" aria-pressed="false">300만 원</button>
           <label class="own" for="wage-own">직접 쓰기 <input id="wage-own" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="예) 216"> 만 원</label>
+        </div>
+        <div class="wages" role="group" aria-label="해마다 오르는 월급 고르기">
+          <span class="lbl">해마다 월급이</span>
+          <button type="button" data-raise="0" aria-pressed="true">그대로</button>
+          <button type="button" data-raise="5" aria-pressed="false">5만 원 올라요</button>
+          <button type="button" data-raise="10" aria-pressed="false">10만 원 올라요</button>
+          <button type="button" data-raise="20" aria-pressed="false">20만 원 올라요</button>
+          <label class="own" for="raise-own">직접 쓰기 <input id="raise-own" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="예) 7"> 만 원</label>
         </div>
       </div>
       <div class="readout" aria-live="polite">
@@ -361,7 +370,7 @@ details li{margin-bottom:4px}
         <button class="btn ghost" type="button" id="undo-amt" hidden>계산한 금액으로 되돌리기</button>
       </div>
     </div>
-    <p class="note">쉽게 배우려고 월급이 그대로라고 생각하고 계산했어요. 월급이 오르면 퇴직금도 더 많아져요.</p>
+    <p class="note">월급이 해마다 오르면 퇴직금은 <b>그만둘 때의 월급</b>으로 계산해요. 그래서 월급이 오르면 퇴직금도 더 많아져요.</p>
   </section>
 
   <!-- 3단계 -->
@@ -370,8 +379,8 @@ details li{margin-bottom:4px}
       <span class="step">3단계</span>
       <h2>퇴직금을 계산해 봐요</h2>
     </div>
-    <div class="formula" aria-label="월급 곱하기 일한 해는 퇴직금">
-      <span class="box">한 달 월급</span> × <span class="box">일한 해</span> = <span class="box">퇴직금</span>
+    <div class="formula" aria-label="그만둘 때 월급 곱하기 일한 해는 퇴직금">
+      <span class="box">그만둘 때 월급</span> × <span class="box">일한 해</span> = <span class="box">퇴직금</span>
     </div>
     <div class="qs" id="calc-qs"></div>
   </section>
@@ -492,15 +501,16 @@ details li{margin-bottom:4px}
       </ul>
       <h3>쉽게 바꾼 내용</h3>
       <ul>
-        <li>실제 퇴직금은 “1일 평균임금 × 30일 × (재직일수 ÷ 365)”로 계산합니다. 평균임금은 퇴직 전 3개월 임금 기준입니다. 학습지에서는 “한 달 월급 × 일한 해”로 줄였습니다.</li>
-        <li>월급은 계산하기 쉬운 예시 금액입니다. 2026년 최저임금은 시급 10,320원, 주 40시간 기준 월 2,156,880원입니다. 학생의 실습처 임금에 맞추어 통장의 월급 단추를 누르거나 “직접 쓰기” 칸에 만 원 단위(1~999)로 써넣어 지도하세요.</li>
+        <li>실제 퇴직금은 “1일 평균임금 × 30일 × (재직일수 ÷ 365)”로 계산합니다. 평균임금은 퇴직 전 3개월 임금 기준입니다. 학습지에서는 “그만둘 때 월급 × 일한 해”로 줄였습니다.</li>
+        <li>통장의 “해마다 월급이” 단추로 연도별 월급 인상을 반영할 수 있습니다. y년째 월급은 “첫 해 월급 + 인상액 × (y−1)”이고, 퇴직금은 법정 퇴직금(및 DB형)처럼 “그 해(퇴직 시점) 월급 × 일한 해”로 계산합니다. 예) 첫 해 200만 원, 해마다 10만 원 인상 → 3년째 월급 220만 원 × 3년 = 660만 원. DC형은 해마다 그 해 월급만큼 따로 적립되므로(200+210+220=630만 원) 금액이 다릅니다.</li>
+        <li>월급은 계산하기 쉬운 예시 금액입니다. 2026년 최저임금은 시급 10,320원, 주 40시간 기준 월 2,156,880원입니다. 학생의 실습처 임금에 맞추어 통장의 첫 해 월급 단추를 누르거나 “직접 쓰기” 칸에 만 원 단위(1~999)로 써넣어 지도하세요.</li>
         <li>퇴직연금 받는 방법 계산에서는 운용 수익, 수수료, 세금을 뺐습니다. 실제로는 연금으로 받으면 퇴직소득세가 줄어듭니다.</li>
         <li>55세 전에 퇴직하면 퇴직금은 원칙적으로 IRP 계좌로 받습니다. 금액이 300만 원 이하인 경우 등 예외가 있습니다.</li>
       </ul>
       <h3>지도 방법</h3>
       <ul>
         <li>2단계는 단추를 한 번 누를 때마다 “몇 년 일했나요? 얼마가 됐나요?”를 함께 소리 내어 읽습니다.</li>
-        <li>통장의 “금액 고치기”를 누르면 해마다 쌓인 금액을 만 원 단위로 직접 고칠 수 있습니다. 월급이 오르는 경우나 실제 퇴직금 예시를 보여 줄 때 쓰세요. “계산한 금액으로 되돌리기”를 누르면 원래대로 돌아갑니다.</li>
+        <li>통장의 “금액 고치기”를 누르면 해마다 쌓인 금액을 만 원 단위로 직접 고칠 수 있습니다. 실제 퇴직금 예시나 인상액이 해마다 다른 경우를 보여 줄 때 쓰세요. “계산한 금액으로 되돌리기”를 누르면 원래대로 돌아갑니다.</li>
         <li>문제는 틀려도 다시 고를 수 있습니다. 틀리면 힌트가 나오니 식을 함께 읽어 주세요.</li>
         <li>듣기 단추는 기기의 한국어 음성이 있을 때만 나타납니다.</li>
         <li>4단계의 “IRP 통장 더 배우기”를 누르면 IRP만 따로 다루는 학습지가 열립니다. 4단계를 마친 뒤 이어서 지도하세요.</li>
@@ -574,22 +584,26 @@ details li{margin-bottom:4px}
   }
 
   /* ---------- 2단계: 통장 ---------- */
-  var wage = 200, year = 1, MAXY = 10, prevYear = 0;
+  var wage = 200, raise = 0, year = 1, MAXY = 10, prevYear = 0;
   var ledger = $('#ledger');
   ledger.innerHTML = '<li class="cols" aria-hidden="true"><span>일한 해</span><span>쌓인 퇴직금</span><span>금액</span></li>';
   for(var i=1;i<=MAXY;i++){
     var li = document.createElement('li');
     li.className = 'row'; li.dataset.y = i;
-    li.innerHTML = '<button type="button" data-y="'+i+'"><span class="y">'+i+'년</span>'+
+    li.innerHTML = '<button type="button" data-y="'+i+'"><span class="y"><span>'+i+'년</span><span class="w" hidden></span></span>'+
       '<span class="track"><span class="bar" style="width:'+(i*10)+'%"></span></span></button>'+
       '<span class="m"></span>'+
       '<label class="mew" for="amt-'+i+'" hidden><input class="me" id="amt-'+i+'" type="number" inputmode="numeric" min="0" max="99999" step="1" aria-label="'+i+'년 퇴직금, 만 원"> 만 원</label>';
     ledger.appendChild(li);
   }
   var custom = {}, editing = false;
-  function amt(y){ return custom[y] != null ? custom[y] : wage*y; }
+  // 해마다 오르는 월급: y년째 월급 = 첫 해 월급 + 인상액 × (y-1). 퇴직금 = 그만둘 때(y년째) 월급 × y년.
+  function wageAt(y){ return wage + raise*(y-1); }
+  function base(y){ return wageAt(y)*y; }
+  function amt(y){ return custom[y] != null ? custom[y] : base(y); }
   function renderBank(){
-    $$('.wages button').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.wage === wage)); });
+    $$('[data-wage]').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.wage === wage)); });
+    $$('[data-raise]').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.raise === raise)); });
     var top = 0, k;
     for(k=1;k<=MAXY;k++) top = Math.max(top, amt(k));
     $$('#ledger .row').forEach(function(row){
@@ -597,12 +611,14 @@ details li{margin-bottom:4px}
       row.classList.toggle('on', y <= year);
       row.classList.toggle('now', y === year);
       row.classList.toggle('fixed', custom[y] != null);
+      $('.w', row).hidden = raise === 0;
+      $('.w', row).textContent = '월 ' + wageAt(y).toLocaleString('ko-KR') + '만';
       $('.m', row).textContent = won(amt(y));
       $('.m', row).hidden = editing;
       $('.mew', row).hidden = !editing;
       if(document.activeElement !== inp) inp.value = amt(y);
       $('.bar', row).style.width = (top ? Math.max(2, amt(y)/top*100) : 0) + '%';
-      b.setAttribute('aria-label', y+'년 일하면 '+won(amt(y)));
+      b.setAttribute('aria-label', y+'년 일하면 '+won(amt(y))+(raise ? ', '+y+'년째 월급 '+won(wageAt(y)) : ''));
       if(A && y <= year && y > prevYear) A({targets:$('.bar', b), scaleX:[0,1], duration:750, delay:(y-prevYear-1)*70, easing:'easeOutElastic(1, .7)'});
     });
     if(year === 0){
@@ -615,7 +631,7 @@ details li{margin-bottom:4px}
       countTo($('#r-amt'), '퇴직금 ', amt(year));
       if(year !== prevYear) pop($('#r-amt'));
       $('#r-calc').textContent = custom[year] != null ? '직접 고친 금액이에요.' :
-        won(wage) + ' × ' + year + '년 = ' + won(wage*year);
+        (raise ? year + '년째 월급 ' : '') + won(wageAt(year)) + ' × ' + year + '년 = ' + won(base(year));
     }
     $('#edit-amt').setAttribute('aria-pressed', String(editing));
     $('#edit-amt').textContent = editing ? '고치기 끝내기' : '금액 고치기';
@@ -624,7 +640,12 @@ details li{margin-bottom:4px}
     $('#more').disabled = year >= MAXY;
     $('#more').textContent = year >= MAXY ? '10년을 모두 일했어요' : '1년 더 일하기';
   }
-  $$('.wages button').forEach(function(b){ b.addEventListener('click', function(){ wage = +b.dataset.wage; $('#wage-own').value = ''; renderBank(); }); });
+  $$('[data-wage]').forEach(function(b){ b.addEventListener('click', function(){ wage = +b.dataset.wage; $('#wage-own').value = ''; renderBank(); }); });
+  $$('[data-raise]').forEach(function(b){ b.addEventListener('click', function(){ raise = +b.dataset.raise; $('#raise-own').value = ''; renderBank(); }); });
+  $('#raise-own').addEventListener('input', function(){
+    var v = Math.floor(+this.value);
+    if(this.value !== '' && v >= 0 && v <= 99){ raise = v; renderBank(); }
+  });
   $('#wage-own').addEventListener('input', function(){
     var v = Math.floor(+this.value);
     if(v >= 1 && v <= 999){ wage = v; renderBank(); }
@@ -638,7 +659,7 @@ details li{margin-bottom:4px}
   ledger.addEventListener('input', function(e){
     var inp = e.target.closest('.me'); if(!inp) return;
     var y = +inp.closest('.row').dataset.y, v = Math.floor(+inp.value);
-    if(inp.value === '' || !(v >= 0 && v <= 99999) || v === wage*y) delete custom[y];
+    if(inp.value === '' || !(v >= 0 && v <= 99999) || v === base(y)) delete custom[y];
     else custom[y] = v;
     renderBank();
   });
@@ -659,7 +680,10 @@ details li{margin-bottom:4px}
       hint:'퇴직금은 얼마나 일해야 받을 수 있나요? 1단계를 다시 봐요.', why:'1년이 안 되면 퇴직금을 받을 수 없어요.' },
     { q:'한 달 월급이 <b>250만 원</b>이에요. <b>4년</b> 일했어요. 퇴직금은 얼마일까요?',
       opts:['500만 원','1,000만 원','2,500만 원'], a:1,
-      hint:'250만 원 × 4년을 계산해 봐요. 250 + 250 + 250 + 250', why:'250만 원 × 4년 = 1,000만 원이에요.' }
+      hint:'250만 원 × 4년을 계산해 봐요. 250 + 250 + 250 + 250', why:'250만 원 × 4년 = 1,000만 원이에요.' },
+    { q:'첫 해 월급은 <b>200만 원</b>이었어요. 해마다 올라서 <b>3년째</b> 월급은 <b>220만 원</b>이에요. <b>3년</b> 일하고 그만뒀어요. 퇴직금은 얼마일까요?',
+      opts:['220만 원','600만 원','660만 원'], a:2,
+      hint:'그만둘 때의 월급으로 계산해요. 220만 원 × 3년', why:'그만둘 때 월급 220만 원 × 3년 = 660만 원이에요.' }
   ];
   var OX = ['○ 맞아요','✕ 아니에요'];
   var oxQs = [
